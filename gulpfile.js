@@ -66,6 +66,7 @@ function check() {
       .src([
         "./**/*.js",
         "!./dist/**/*.js",
+        "!./node_modules/**/*.js",
         "!./demo/**/*.js",
         "!./tests/assets/**/*.js",
         "!./src/uniwheel.js" // Ignore uniwheel

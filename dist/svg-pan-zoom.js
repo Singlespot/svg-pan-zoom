@@ -1,4 +1,4 @@
-// svg-pan-zoom v3.6.1
+// svg-pan-zoom v3.6.2
 // https://github.com/ariutta/svg-pan-zoom
 (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
 var SvgUtils = require("./svg-utilities");
@@ -26,14 +26,7 @@ module.exports = {
     // Zoom Group
     var zoomGroup = document.createElementNS(SvgUtils.svgNS, "g");
     zoomGroup.setAttribute("id", "svg-pan-zoom-controls");
-    zoomGroup.setAttribute(
-      "transform",
-      "translate(" +
-        (instance.width - 70) +
-        " " +
-        (instance.height - 76) +
-        ") scale(0.75)"
-    );
+    zoomGroup.setAttribute("transform", "translate(0 0) scale(0.75)");
     zoomGroup.setAttribute("class", "svg-pan-zoom-control");
 
     // Control elements
@@ -1810,8 +1803,7 @@ module.exports = (function(){
   //Full details: https://developer.mozilla.org/en-US/docs/Web/Reference/Events/wheel
 
   var prefix = "", _addEventListener, _removeEventListener, support, fns = [];
-  var passiveOption = {passive: true};
-
+  
   // detect event model
   if ( window.addEventListener ) {
     _addEventListener = "addEventListener";
@@ -1898,7 +1890,7 @@ module.exports = (function(){
       cb = createCallback(elem, callback);
     }
 
-    elem[_addEventListener](prefix + eventName, cb, isPassiveListener ? passiveOption : false);
+    elem[_addEventListener](prefix + eventName, cb, { passive: isPassiveListener ? true : false }, false);
   }
 
   function _removeWheelListener(elem, eventName, callback, isPassiveListener ) {
@@ -1911,7 +1903,7 @@ module.exports = (function(){
       cb = getCallback(elem);
     }
 
-    elem[_removeEventListener](prefix + eventName, cb, isPassiveListener ? passiveOption : false);
+    elem[_removeEventListener](prefix + eventName, cb, { passive: isPassiveListener ? true : false }, false);
 
     removeCallback(elem);
   }
