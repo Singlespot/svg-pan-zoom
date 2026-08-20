@@ -54,7 +54,7 @@
     "browserify": "^16.5.0",
     "eslint-config-prettier": "^6.5.0",
     "eslint-plugin-prettier": "^3.1.1",
-    "gulp": "^4.0.2",
+    "gulp": "^5.0.1",
     "gulp-eslint": "^6.0.0",
     "gulp-header": "^2.0.9",
     "gulp-if": "^2.0.2",
@@ -64,7 +64,7 @@
     "prettier": "^1.18.2",
     "qunit": "^2.9.3",
     "qunitjs": "npm:qunit@^2.9.3",
-    "tslint": "^4.5.1",
+    "tslint": "^5.20.1",
     "typescript": "^3.6.4",
     "vinyl-buffer": "^1.0.1",
     "vinyl-source-stream": "^2.0.0"
